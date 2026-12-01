@@ -144,6 +144,7 @@ if st.button("Compare", type="primary"):
             (combined_df.iloc[-1] / combined_df.iloc[0] - 1) * 100
         ).round(2).values,
     })
+    summary = summary.sort_values("Total Return (%)", ascending=False)
     st.dataframe(summary, hide_index=True, use_container_width=True)
 
     # Correlation 
