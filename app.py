@@ -26,13 +26,13 @@ st.write(
 
 # Session state defaults
 defaults = {
-    "loaded": False,
-    "symbol": "",
-    "df": None,
-    "exchange": None,
-    "market_cap": None,
-    "chart_interval": "daily",
-    "chart_range": "5Y",
+    "loaded": False, # Whether the user has loaded a symbol yet
+    "symbol": "", # The stock ticker symbol
+    "df": None, # The price history DataFrame for the selected symbol
+    "exchange": None, # The exchange where the stock is listed
+    "market_cap": None, # The market capitalization of the stock
+    "chart_interval": "daily", # The interval for the chart (daily, weekly, monthly)
+    "chart_range": "5Y", # The range for the chart (1M, 3M, 6M, 1Y, 2Y, 5Y)
 }
 for key, val in defaults.items():
     if key not in st.session_state:
@@ -50,6 +50,7 @@ symbol_input = col_input.text_input(
 
 load_clicked = col_btn.button("Load", type="primary", use_container_width=True)
 
+# Fetch data when the user clicks Load
 if load_clicked and symbol_input:
     with st.spinner(f"Loading {symbol_input}…"):
         df, exchange, market_cap = fetch_alpaca_data(
@@ -85,12 +86,7 @@ RANGES = {
 }
 
 controls = st.columns([1.5, 1.2, 1.2])
-interval_label = controls[0].radio(
-    "Interval",
-    ["Daily", "Weekly", "Monthly"],
-    horizontal=True,
-    index=["daily", "weekly", "monthly"].index(st.session_state.chart_interval),
-)
+interval_label = controls[0].selectbox("Interval", ["daily", "weekly", "monthly"])
 chart_type = controls[1].selectbox("Plot", ["Candlestick", "Line"])
 range_label = controls[2].selectbox(
     "Range",

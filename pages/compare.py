@@ -67,7 +67,7 @@ with col1:
     )
 
 with col2:
-    interval = st.selectbox("Data interval", ["daily", "weekly", "monthly"])
+    interval = st.selectbox("Interval", ["daily", "weekly", "monthly"])
 
 with col3:
     lookback_years = st.selectbox(
