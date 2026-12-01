@@ -89,7 +89,7 @@ controls = st.columns([1.5, 1.2, 1.2])
 interval_label = controls[0].selectbox("Interval", ["daily", "weekly", "monthly"])
 chart_type = controls[1].selectbox("Plot", ["Candlestick", "Line"])
 range_label = controls[2].selectbox(
-    "Range",
+    "Lookback",
     list(RANGES.keys()),
     index=list(RANGES.keys()).index(st.session_state.chart_range),
 )

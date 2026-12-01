@@ -23,15 +23,15 @@ st.write(
 )
 
 
-def is_common_stock(symbol: str) -> bool:
+def is_common_stock(symbol):
     s = symbol.upper()
     if any(s.endswith(suf) for suf in ("W", "R", "U", "WS", "WT")):
         return False
     return "." not in s and "-" not in s
 
 
-@st.cache_data(ttl=3600)
-def load_common_stock_symbols() -> list[str]:
+@st.cache_data(ttl=18000)  # Cache the data for 5 hours
+def load_common_stock_symbols():
     """Sorted list of active common-stock symbols from Alpaca."""
     api = alpaca_client()
     assets = api.stock.assets.get_all(status="active")
@@ -47,6 +47,15 @@ def load_common_stock_symbols() -> list[str]:
 
     symbols = df["symbol"].dropna().astype(str).str.upper()
     return sorted(s for s in symbols if is_common_stock(s))
+
+RANGES = {
+    "1M": 30,
+    "3M": 90,
+    "6M": 180,
+    "1Y": 365,
+    "2Y": 365 * 2,
+    "5Y": 365 * 5,
+}
 
 
 st.subheader("Configuration")
@@ -70,11 +79,10 @@ with col2:
     interval = st.selectbox("Interval", ["daily", "weekly", "monthly"])
 
 with col3:
-    lookback_years = st.selectbox(
+    lookback_label = st.selectbox(
         "Lookback",
-        options=[1, 2, 3, 5],
-        index=0,
-        format_func=lambda y: f"{y} year{'s' if y > 1 else ''}",
+        options=list(RANGES.keys()),
+        index=list(RANGES.keys()).index("1Y"),  # default to 1Y
     )
 
 
@@ -83,7 +91,7 @@ if st.button("Compare", type="primary"):
         st.warning("Select at least 2 stocks.")
         st.stop()
 
-    cutoff = datetime.now() - timedelta(days=lookback_years * 365)
+    days = RANGES[lookback_label]
     price_data = {}
 
     with st.spinner("Fetching historical data…"):
@@ -91,7 +99,7 @@ if st.button("Compare", type="primary"):
             df, _, _ = fetch_alpaca_data(ticker, interval=interval)
             if df is None or df.empty or "close" not in df.columns:
                 continue
-            df = df[df.index >= cutoff]
+            df = df.iloc[-days:] if len(df) > days else df
             if not df.empty:
                 price_data[ticker] = df["close"]
 
