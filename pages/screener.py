@@ -13,9 +13,7 @@ render_sidebar("Stock Screener")
 
 st.title("Trending Stocks Screener")
 st.write(
-    "Fetches the top 100 gainers or losers from the API, then filters them by "
-    "your selected exchanges and market-cap threshold. Results show the top 10 "
-    "after filtering."
+    "Fetches the top 100 gainers or losers from the API, then filters them by the selected exchanges and market-cap threshold. Results show the top 10 after filtering."
 )
 
 
@@ -31,14 +29,14 @@ def load_assets():
     )
 
 
-def is_common_stock(symbol: str) -> bool:
+def is_common_stock(symbol):
     s = symbol.upper()
     if any(s.endswith(suf) for suf in ("W", "R", "U", "WS", "WT")):
         return False
     return "." not in s and "-" not in s
 
 
-def normalize_screener_result(raw) -> pd.DataFrame:
+def normalize_screener_result(raw):
     """Turn get_gainers / get_losers output into a consistent DataFrame."""
     if raw is None:
         return pd.DataFrame()
@@ -87,7 +85,7 @@ available_exchanges = (
     else ["NASDAQ", "NYSE"]
 )
 
-# Initialize persistent state once (unique prefix to avoid collisions)
+# Initialize persistent state once
 if "scr_display" not in st.session_state:
     st.session_state.scr_display = None
     st.session_state.scr_subheader = ""
@@ -230,7 +228,7 @@ if st.button("Run screen", type="primary"):
     st.rerun()
 
 
-# Always show the last results if they exist (survives page navigation)
+# Always show the last results if they exist 
 if st.session_state.scr_display is not None:
     st.subheader(st.session_state.scr_subheader)
     st.dataframe(st.session_state.scr_display, use_container_width=True, hide_index=True)

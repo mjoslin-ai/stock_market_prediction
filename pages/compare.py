@@ -16,8 +16,7 @@ render_sidebar("Performance Comparison")
 
 st.title("Multi-Stock Comparison & Correlation Analysis")
 st.write(
-    "Compare price performance across multiple equities, analyze normalized returns, "
-    "and inspect return correlations. Data is limited to the selected lookback window."
+    "Compare price performance across multiple equities, analyze normalized returns, and inspect return correlations. Data is limited to the selected lookback window."
 )
 
 
@@ -68,8 +67,6 @@ for key, val in defaults.items():
     if key not in st.session_state:
         st.session_state[key] = val
 
-
-st.subheader("Configuration")
 
 ticker_options = load_common_stock_symbols()
 default_tickers = [

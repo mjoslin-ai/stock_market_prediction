@@ -12,11 +12,7 @@ render_sidebar("Probability Analysis")
 
 st.title("Conditional Probability & Streak Analysis")
 st.write(
-    "Probabilities are calculated from historical price data for the selected interval. "
-    "For thresholds, this measures how often the next interval continued in the same direction "
-    "after a return of at least ±X%. For streaks, this measures how often the next interval "
-    "was positive (or negative) after X consecutive intervals in that direction. "
-    "Results show both the occurrence count and the resulting percentage."
+    "Probabilities are calculated from historical price data for the selected interval. For thresholds, this measures how often the next interval continued in the same direction after a return of at least ±X%. For streaks, this measures how often the next interval was positive (or negative) after X consecutive intervals in that direction. Results show both the occurrence count and the resulting percentage."
 )
 
 # Session state defaults
@@ -31,7 +27,6 @@ for key, val in defaults.items():
     if key not in st.session_state:
         st.session_state[key] = val
 
-st.subheader("Configuration")
 
 col1, col2 = st.columns([2, 2])
 with col1:

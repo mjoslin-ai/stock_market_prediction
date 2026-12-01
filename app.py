@@ -42,7 +42,7 @@ for key, val in defaults.items():
 # Initial visible inputs
 col_input, col_btn = st.columns([3, 1])
 symbol_input = col_input.text_input(
-    "Symbol",
+    "Stock ticker",
     value=st.session_state.symbol,
     placeholder="Enter a ticker (e.g. AAPL)",
     label_visibility="collapsed",
