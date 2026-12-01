@@ -38,6 +38,7 @@ with col1:
     symbol = st.text_input(
         "Stock ticker",
         value=st.session_state.symbol,
+        placeholder="Enter a ticker (e.g. AAPL)",
         key="prob_symbol",
     ).upper().strip()
 with col2:
