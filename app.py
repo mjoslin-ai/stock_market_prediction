@@ -191,10 +191,10 @@ for col, (enabled, color) in ma_config.items():
 figure.update_layout(
     height=560,
     margin={"l": 16, "r": 16, "t": 24, "b": 16},
-    paper_bgcolor="#fffdf8",
-    plot_bgcolor="#fffdf8",
+    #paper_bgcolor="#fffdf8",
+    #plot_bgcolor="#fffdf8",
     legend={"orientation": "h"},
-    xaxis_rangeslider_visible=(chart_type == "Candlestick"),
+    #xaxis_rangeslider_visible=(chart_type == "Candlestick"),
     xaxis={"showgrid": False},
     yaxis={"showgrid": True, "gridcolor": "#e4dccf"},
 )
