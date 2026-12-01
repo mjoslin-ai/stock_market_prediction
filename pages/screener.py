@@ -13,7 +13,7 @@ render_sidebar("Stock Screener")
 
 st.title("Trending Stocks Screener")
 st.write(
-    "Fetches the top 200 gainers or losers from the API, then filters them by "
+    "Fetches the top 100 gainers or losers from the API, then filters them by "
     "your selected exchanges and market-cap threshold. Results show the top 10 "
     "after filtering."
 )
@@ -151,7 +151,7 @@ if st.button("Run screen", type="primary"):
         valid_symbols = set(universe["symbol"])
 
     api = alpaca_client()
-    TOP_N = 200
+    TOP_N = 100
 
     with st.spinner(f"Fetching top {TOP_N} {mover_type.lower()}…"):
         try:
