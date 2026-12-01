@@ -50,7 +50,7 @@ with col_input:
     ).upper().strip()
 
 with col_btn:
-    st.write("")
+    st.markdown("<div style='height: 1.7rem'></div>", unsafe_allow_html=True)
     load_clicked = st.button("Load", type="primary", use_container_width=True)
 
 # Fetch data when the user clicks Load
