@@ -87,26 +87,46 @@ available_exchanges = (
     else ["NASDAQ", "NYSE"]
 )
 
-selected = st.multiselect(
-    "Exchanges",
-    options=available_exchanges,
-    default=(
+# Initialize persistent state once (unique prefix to avoid collisions)
+if "scr_display" not in st.session_state:
+    st.session_state.scr_display = None
+    st.session_state.scr_subheader = ""
+    st.session_state.scr_exchanges = (
         ["NASDAQ", "NYSE"]
         if {"NASDAQ", "NYSE"}.issubset(set(available_exchanges))
         else available_exchanges[:2]
-    ),
+    )
+    st.session_state.scr_cap = 5.0
+    st.session_state.scr_direction = "Above"
+    st.session_state.scr_mover = "Gainers"
+
+
+selected = st.multiselect(
+    "Exchanges",
+    options=available_exchanges,
+    default=st.session_state.scr_exchanges,
 )
 
 cap_col1, cap_col2, cap_col3 = st.columns([2, 1, 1])
 market_cap_input = cap_col1.number_input(
     "Market cap threshold (billions USD)",
     min_value=0.0,
-    value=5.0,
+    value=float(st.session_state.scr_cap),
     step=0.5,
     format="%.1f",
 )
-direction = cap_col2.radio("Market cap filter", ["Above", "Below"], horizontal=True)
-mover_type = cap_col3.radio("Show", ["Gainers", "Losers"], horizontal=True)
+direction = cap_col2.radio(
+    "Market cap filter",
+    ["Above", "Below"],
+    index=0 if st.session_state.scr_direction == "Above" else 1,
+    horizontal=True,
+)
+mover_type = cap_col3.radio(
+    "Show",
+    ["Gainers", "Losers"],
+    index=0 if st.session_state.scr_mover == "Gainers" else 1,
+    horizontal=True,
+)
 threshold = market_cap_input * 1_000_000_000
 
 
@@ -197,8 +217,20 @@ if st.button("Run screen", type="primary"):
         lambda v: f"${v / 1e9:,.1f}B" if pd.notna(v) and v else "—"
     )
 
-    st.subheader(
+    # Save results and inputs so they survive page switches
+    st.session_state.scr_display = display
+    st.session_state.scr_subheader = (
         f"Top 10 {mover_type.lower()} "
         f"({direction.lower()} ${market_cap_input:.1f}B, {', '.join(selected)})"
     )
-    st.dataframe(display, use_container_width=True, hide_index=True)
+    st.session_state.scr_exchanges = selected
+    st.session_state.scr_cap = market_cap_input
+    st.session_state.scr_direction = direction
+    st.session_state.scr_mover = mover_type
+    st.rerun()
+
+
+# Always show the last results if they exist (survives page navigation)
+if st.session_state.scr_display is not None:
+    st.subheader(st.session_state.scr_subheader)
+    st.dataframe(st.session_state.scr_display, use_container_width=True, hide_index=True)
