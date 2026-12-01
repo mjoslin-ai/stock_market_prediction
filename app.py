@@ -44,8 +44,7 @@ col_input, col_btn = st.columns([3, 1])
 symbol_input = col_input.text_input(
     "Stock ticker",
     value=st.session_state.symbol,
-    placeholder="Enter a ticker (e.g. AAPL)",
-    label_visibility="collapsed",
+    placeholder="Enter a ticker (e.g. AAPL)"
 ).upper().strip()
 
 load_clicked = col_btn.button("Load", type="primary", use_container_width=True)
