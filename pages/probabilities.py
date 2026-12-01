@@ -25,7 +25,7 @@ col1, col2 = st.columns([2, 2])
 with col1:
     symbol = st.text_input("Stock ticker", value="AAPL").upper().strip()
 with col2:
-    interval = st.selectbox("Data interval", ["daily", "weekly", "monthly"])
+    interval = st.selectbox("Interval", ["daily", "weekly", "monthly"])
 
 thresholds = st.multiselect(
     "Thresholds / streak lengths",
